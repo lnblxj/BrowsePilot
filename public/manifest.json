@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "BrowsePilot",
+  "description": "Chrome/Edge extension and local bridge for agent-driven browser browsing and interaction.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["scripting", "storage", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' ws://127.0.0.1:* http://127.0.0.1:* ws://localhost:* http://localhost:*"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "BrowsePilot",
+    "default_popup": "popup.html"
+  }
+}
